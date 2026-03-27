@@ -1,0 +1,90 @@
+local player = game.Players.LocalPlayer
+local pGui = player:WaitForChild("PlayerGui")
+
+-- 1. EKRAN KATMANI (GUI'yi ölümsüzleştirir)
+local sg = Instance.new("ScreenGui", pGui)
+sg.Name = "TitanHubFinal"
+sg.ResetOnSpawn = false
+
+-- 2. ANA PANEL (SİYAH KUTU)
+local main = Instance.new("Frame", sg)
+-- YENİ BOYUT: Genişlik 250, Yükseklik 200 (Eskiden 150 idi, 50 daha ekledim)
+main.Size = UDim2.new(0, 250, 0, 200) 
+main.Position = UDim2.new(0.5, -125, 0.5, -100)
+main.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+main.BorderColor3 = Color3.fromRGB(138, 43, 226) -- Meşhur Mor!
+main.BorderSizePixel = 2
+main.Active = true
+main.Draggable = true
+
+-- 3. BAŞLIK
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, 0, 0, 30)
+title.Text = "TITAN HUB V2"
+title.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+title.TextColor3 = Color3.new(1, 1, 1)
+
+-- 4. HIZ BUTONU (SPEED)
+local speedBtn = Instance.new("TextButton", main)
+speedBtn.Size = UDim2.new(0, 200, 0, 40)
+speedBtn.Position = UDim2.new(0, 25, 0, 50) -- Speed butonu 50. pikselde
+speedBtn.Text = "SPEED: OFF"
+speedBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+speedBtn.TextColor3 = Color3.new(1, 1, 1)
+
+local isSpeed = false
+speedBtn.MouseButton1Click:Connect(function()
+    isSpeed = not isSpeed
+    local hum = player.Character.Humanoid
+    if isSpeed then
+        speedBtn.Text = "SPEED: ON"; speedBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+        hum.WalkSpeed = 100
+    else
+        speedBtn.Text = "SPEED: OFF"; speedBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        hum.WalkSpeed = 16
+    end
+end)
+
+-- 5. ZIPLAMA BUTONU (JUMP)
+local jumpBtn = Instance.new("TextButton", main)
+jumpBtn.Size = UDim2.new(0, 200, 0, 40)
+-- JUMP butonu, SPEED butonunun (50) hemen altına, 110. piksele yerleşecek.
+-- Panelin yüksekliği 200 olduğu için sığar.
+jumpBtn.Position = UDim2.new(0, 25, 0, 110) 
+jumpBtn.Text = "JUMP: OFF"
+jumpBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+jumpBtn.TextColor3 = Color3.new(1, 1, 1)
+
+local isJump = false
+jumpBtn.MouseButton1Click:Connect(function()
+    isJump = not isJump
+    local hum = player.Character.Humanoid
+    if isJump then
+        jumpBtn.Text = "JUMP: ON"; jumpBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 200)
+        hum.JumpPower = 150; hum.UseJumpPower = true
+    else
+        jumpBtn.Text = "JUMP: OFF"; jumpBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        hum.JumpPower = 50
+    end
+end)
+
+-- 6. KAPATMA BUTONU (_)
+local mini = Instance.new("TextButton", main)
+mini.Size = UDim2.new(0, 30, 0, 30)
+mini.Position = UDim2.new(1, -30, 0, 0)
+mini.Text = "_"
+mini.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+
+-- 7. MOR "?" İKONU
+local icon = Instance.new("TextButton", sg)
+icon.Size = UDim2.new(0, 50, 0, 50)
+icon.Position = UDim2.new(0, 10, 0.5, -25)
+icon.Text = "?"; icon.TextSize = 30
+icon.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+icon.TextColor3 = Color3.fromRGB(138, 43, 226)
+icon.Visible = false
+
+mini.MouseButton1Click:Connect(function() main.Visible = false; icon.Visible = true end)
+icon.MouseButton1Click:Connect(function() main.Visible = true; icon.Visible = false end)
+
+print("Titan Hub V2 (Genişletilmiş) Aktif! 🚀🏗️")
